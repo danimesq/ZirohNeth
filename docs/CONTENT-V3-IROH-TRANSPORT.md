@@ -60,7 +60,7 @@ publish the root manifest.
 ## Required runtime
 
 Build/install zirohneth-iroh-bridge from the companion
-Floflis/zeronet-rs/iroh-bridge crate and make it available on PATH.
+danimesq/zeronet-rs/iroh-bridge crate and make it available on PATH.
 Alternatively set ZIROHNETH_IROH_BRIDGE to its executable path. The bridge
 stores its Iroh endpoint key and blob data under the configured ZirohNeth data
 directory. The endpoint key is never exposed to Python or the manifest.
