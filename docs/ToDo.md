@@ -30,9 +30,9 @@ The first remediation tranche is implemented. Focused cryptography/migration tes
 - [ ] Complete the content v2 implementation and run the full test suite.
 - [ ] Add golden compatibility tests proving that v1 manifests, legacy SHA-512-truncated-256 hashes and Bitcoin signatures remain unchanged.
 - [ ] Define and test the v2 hashfield/cache compatibility policy. The current compact hashfield stores only 16-bit prefixes and does not encode the digest algorithm.
-- [ ] Extend Ethereum EIP-712 signing beyond the root content.json manifest and define how included manifests/certificates are authorized.
+- [ ] Replace the root-only Ethereum signing model with the leanSPHINCS v2/v3 profile; audit included manifests and certificates under RFC 0002.
 - [ ] Add adversarial tests for unknown versions, unknown algorithms, malformed manifests, duplicate JSON keys, replay and rollback.
-- [ ] Add a cross-implementation RFC 8785 + EIP-712 test corpus for Python and future Rust clients.
+- [ ] Add cross-language RFC 8785 + leanSPHINCS golden vectors for Rust and Python, including v2/v3 domain separation.
 
 ## Bitcoin → Ethereum migration
 
@@ -51,12 +51,18 @@ The first remediation tranche is implemented. Focused cryptography/migration tes
 - [ ] Migrate included/user manifests and their signer lifecycle before lifting the current restriction.
 - [ ] Run and expand migration tests for missing/mismatched signatures, final-manifest mismatch, replay, checkpoint forks, stale peers and checkpoint-source equivocation. Tests are added but not yet executed.
 
-## Ethereum extensions
+## Post-quantum site identities (RFC 0002)
 
-- [ ] Add Ethereum post-quantum identity/signature support as a separately versioned future protocol. Do not silently replace secp256k1/EIP-712.
-- [ ] Evaluate ERC-1271 smart-wallet verification with an explicit chain, RPC and block-state policy.
-- [ ] Design Ethereum multisignature support; current v2 EOA path is single-signer only.
-- [ ] Define key import/export UX and safe handling for encrypted/private-key material. Never log secrets.
+The unpublished v2 draft is being rewritten to use leanSPHINCS directly. Content v3 keeps Iroh transport but moves publisher authentication away from EIP-712 as well. This supersedes the earlier plan to add post-quantum support as a separate future content version.
+
+- [ ] Implement the Rust identity boundary in danimesq/zeronet-rs using pinned leansphincs-rs v0.2.0.
+- [ ] Freeze the site ID encoding and v2/v3 40-byte signing-message domains with Rust/Python golden vectors.
+- [ ] Implement durable, atomic signing-budget reservation (130,687 Standard-profile requests per key), including crash, concurrency and backup-rollback tests.
+- [ ] Replace Ethereum EIP-712 publisher signing and verification for content v2 and v3; retain Iroh transport and keep Iroh endpoint keys separate.
+- [ ] Audit certificates, included/user manifests, plugins and all consumers of the legacy Ethereum signing helpers.
+- [ ] Redesign Bitcoin-to-new-identity migration as an explicit old-key authorization transition; do not reuse the Ethereum destination proof without review.
+- [ ] Preserve v1 Bitcoin signatures and unrelated Ethereum functionality with regression tests.
+- [ ] Define key rotation, recovery, compromise handling and first-contact freshness behavior.
 
 ## Content v3 and IPFS
 
