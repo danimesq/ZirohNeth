@@ -1,4 +1,4 @@
-# Cryptography and content formats: current implementation
+# Cryptography and content formats: current implementation and transition plan
 
 ## Compatibility baseline
 
@@ -9,7 +9,7 @@ The original ZeroNet-compatible content format remains the compatibility baselin
 - Legacy manifest signatures use the existing Bitcoin message-signature implementation in CryptBitcoin.
 - Existing v1 manifests must continue to use the legacy verification path.
 
-## New implementation in progress
+## Existing implementation in transition
 
 The feature branch feat/content-v2-blake3-ethereum introduces the first implementation pieces for v2:
 
@@ -21,6 +21,8 @@ The feature branch feat/content-v2-blake3-ethereum introduces the first implemen
 - Ethereum v2 signing is currently limited to the root content.json manifest and one EOA signer. Ethereum sub-manifest signing, multisig and ERC-1271 are not implemented.
 
 ## Security and compatibility boundaries
+
+> **Transition note (2026-12-18):** The EIP-712 v2/v3 publisher-signing implementation described below is the current code, not the target design. RFC 0002 rewrites the unpublished v2 draft and replaces v3 publisher authentication with leanSPHINCS while retaining Iroh transport. Do not treat the existing Ethereum signer as the intended final v2/v3 identity model.
 
 - BLAKE3 file integrity and EIP-712 manifest authenticity are separate checks.
 - v2 identifies its algorithms explicitly with content_version, hash_algorithm, identity_scheme and signature_scheme.
@@ -39,3 +41,8 @@ See ToDo.md for remaining work.
 ## Tor policy note
 
 Ethereum-addressed sites (0x identities) are excluded from per-site Tor hidden-service creation and onion-peer transport. This does not globally disable Tor or alter legacy Bitcoin/Base58 site behavior. The implementation is in TorManager, Site peer selection and ConnectionServer; automated regression tests remain pending.
+
+
+## Post-quantum identity target
+
+See [RFC 0002: leanSPHINCS site identities](rfcs/0002-lean-sphincs-site-identities.md). The target uses a Rust-owned leanSPHINCS boundary, a public-key-derived site identifier and distinct v2/v3 signing domains. The exact site-ID encoding and 40-byte message construction remain provisional until cross-language golden vectors are committed. The current Ethereum code remains present until all v2/v3 signing, verification, certificate and migration consumers are audited and migrated; no partial deletion is safe.
